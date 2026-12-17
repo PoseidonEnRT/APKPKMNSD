@@ -21,11 +21,11 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
-
-      - name: NDK et CMake (requis par le plugin Node.js)
-        run: sdkmanager --install "ndk;26.1.10909125" "cmake;3.22.1"
-
+      - name: SDK Android, NDK et CMake (requis par le plugin Node.js)
+        run:  |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" --install "ndk;26.1.10909125" "cmake;3.22.1"
       - name: Dépendances Capacitor
         run: npm install --no-audit --no-fund
 
