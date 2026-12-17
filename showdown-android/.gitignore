@@ -1,0 +1,9 @@
+node_modules/
+www/
+.work/
+android/
+server/node_modules/
+server/dist/
+server/config/config.js
+server/logs/*
+*.log

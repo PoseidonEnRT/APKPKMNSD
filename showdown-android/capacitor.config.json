@@ -1,0 +1,15 @@
+{
+  "appId": "local.showdown.app",
+  "appName": "Showdown Local",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "plugins": {
+    "CapacitorNodeJS": {
+      "nodeDir": "nodejs",
+      "startMode": "manual"
+    }
+  }
+}
