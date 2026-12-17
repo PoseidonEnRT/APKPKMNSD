@@ -23,9 +23,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-          
+
       - name: SDK Android, NDK et CMake (requis par le plugin Node.js)
-        run:  |
+        run: |
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKM" --licenses > /dev/null || true
           "$SDKM" --install "ndk;26.1.10909125" "cmake;3.22.1"
@@ -43,8 +43,9 @@ jobs:
           npx cap sync android
 
       - name: Compilation de l'APK
-        working-directory: android
-        run: ./gradlew assembleDebug --stacktrace
+        run: |
+          cd android
+          ./gradlew assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
